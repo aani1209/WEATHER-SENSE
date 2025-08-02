@@ -1,0 +1,196 @@
+body {
+  margin: 0; padding: 0; height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+  background: linear-gradient(135deg, #1a1a1a, #4b004b);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f5f5dc;
+}
+.container {
+  position: relative;
+  background: linear-gradient(145deg, #2c003a, #55007a);
+  padding: 10px 10px; width: 6000px; max-width: 90%;
+  border-radius: 35px;
+  box-shadow: 0 8px 15px rgba(75,0,123,0.6), inset 0 0 20px #660099cc, inset 5px 5px 15px #440066cc, 0 0 40px #cc00ffbb;
+  text-align: center;
+  transition: all 0.4s ease;
+  border: 3px solid #7a00cc;
+  background-image:
+    radial-gradient(circle at top left, #6a0075, transparent 40%),
+    radial-gradient(circle at bottom right, #3b0045, transparent 40%);
+}
+.container::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 35px;
+  pointer-events: none;
+  background: url('https://www.transparenttextures.com/patterns/asfalt-light.png') repeat;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+.container:hover {
+  box-shadow: 0 12px 25px rgba(130,0,200,0.8), inset 0 0 35px #aa00ffdd, inset 5px 5px 25px #6600ccdd, 0 0 55px #ee33ffdd;
+  border-color: #ff66ff;
+  transform: translateY(-5px);
+}
+.container h1 {
+  font-size: 50px; font-weight: 900;
+  color: #ff66ff;
+  text-shadow: 0 0 8px #ff66ffcc;
+  margin-bottom: 30px;
+}
+input[type="text"] {
+  width: 80%; padding: 18px 15px;
+  font-size: 20px; border: none; border-radius: 15px;
+  outline: none; background: #3b003b; color: #f5f5dc;
+  box-shadow: inset 0 0 8px #ff00ffaa, 0 0 10px #cc00ff88;
+  transition: box-shadow 0.3s ease;
+}
+input[type="text"]:focus {
+  box-shadow: inset 0 0 12px #ff66ff, 0 0 20px #ff66ffcc;
+}
+button {
+  padding: 16px 35px; font-size: 20px;
+  background: linear-gradient(135deg, #ff3399, #cc00cc);
+  color: #f5f5dc; border: none; border-radius: 15px;
+  cursor: pointer; margin-top: 20px; font-weight: 700;
+  box-shadow: 0 0 8px #ff00ffcc, 0 0 20px #ff33ccdd;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+  background: linear-gradient(135deg, #cc00cc, #ff3399);
+  transform: scale(1.07);
+  box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff66ff;
+}
+#weather {
+  margin-top: 40px;
+  color: #f5f5dc;
+  text-shadow: 0 0 8px #cc33cc;
+}
+#weather h2 {
+  font-size: 30px; margin-bottom: 15px;
+  text-shadow: 0 0 12px #ff66ff;
+}
+#weather img {
+  width: 140px; height: 140px; margin: 15px 0;
+  filter: drop-shadow(0 0 6px #ff33cc);
+}
+#weather p {
+  font-size: 22px; margin: 10px 0;
+  text-shadow: 0 0 6px #ff66ffcc;
+}
+#weather p[style*="color:red"] {
+  color: #ff3399 !important;
+  font-weight: 900;
+  text-shadow: 0 0 10px #ff3399;
+}
+.forecast-container {
+  display: flex; overflow-x: auto; gap: 18px;
+  padding: 20px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #cc00ff transparent;
+}
+.forecast-container::-webkit-scrollbar {
+  height: 8px;
+}
+.forecast-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.forecast-container::-webkit-scrollbar-thumb {
+  background-color: #cc00ff;
+  border-radius: 10px;
+}
+.forecast-card {
+  min-width: 140px;
+  background: linear-gradient(145deg, #2e003e, #4a007d);
+  border-radius: 18px; padding: 18px 10px;
+  text-align: center; color: #f5f5dc;
+  box-shadow: 0 0 15px #ff00ffaa, 0 0 30px #cc00ffbb;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+.forecast-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ff33cc, 0 0 40px #ff99ff;
+}
+.forecast-card .time,
+.forecast-card .temp {
+  font-weight: 700;
+  text-shadow: 0 0 6px #cc33cc;
+}
+.forecast-card .time {
+  font-size: 20px;
+  margin-bottom: 4px;
+  text-shadow: 0 0 8px #ff66ffcc;
+}
+.forecast-card .temp {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.forecast-card .date {
+  font-size: 14px;
+  color: #d9b3ff;
+  margin-bottom: 8px;
+  font-weight: 600;
+  text-shadow: 0 0 5px #cc99ff;
+}
+.forecast-card img {
+  width: 80px; height: 80px; margin-bottom: 12px;
+  filter: drop-shadow(0 0 8px #ff33cc);
+}
+.forecast-card .desc {
+  font-size: 16px;
+  font-style: italic;
+  text-transform: capitalize;
+  text-shadow: 0 0 6px #ff66ffcc;
+}
+@media (max-width: 600px) {
+  .container {
+    padding: 35px 25px; width: 90%;
+  }
+  input[type="text"] {
+    width: 100%; font-size: 18px;
+  }
+  button {
+    width: 100%; font-size: 18px;
+  }
+  #weather h2 {
+    font-size: 26px;
+  }
+  #weather img {
+    width: 110px; height: 110px;
+  }
+  #weather p {
+    font-size: 18px;
+  }
+  .forecast-card {
+    min-width: 120px; padding: 15px 8px;
+  }
+  .forecast-card img {
+    width: 65px; height: 65px;
+  }
+  .forecast-card .time {
+    font-size: 18px;
+  }
+  .forecast-card .temp {
+    font-size: 20px;
+  }
+  .forecast-card .desc {
+    font-size: 14px;
+  }
+  .forecast-card .date {
+    font-size: 12px;
+  }
+}
+.icon-box {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, #ff33cc, #ff66ff);
+  border-radius: 12px;
+  display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 0 15px #ff33cc, 0 0 25px #ff66ff;
+  margin: 10px auto;
+}
+.weather-icon {
+  width: 50px; height: 50px;
+  filter: brightness(1.2) saturate(1.5);
+}
